@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>আণবিক ভর ও তুল্য সংখ্যা — ১৫ MCQ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-muted: #F0EFEA;
+      --ink: #18181B;
+      --ink-muted: #52525B;
+      --border: #E2DFD7;
+      --border-strong: #C9C5B9;
+      --accent: #1E4D3B;
+      --accent-soft: #E9F2EE;
+      --accent-ink: #FFFFFF;
+      --correct: #166534;
+      --correct-bg: #ECFDF3;
+      --correct-border: #86EFAC;
+      --wrong: #991B1B;
+      --wrong-bg: #FEF2F2;
+      --wrong-border: #FCA5A5;
+      --radius: 10px;
+      --font-sans: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Noto Sans Bengali', sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Compact Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .timer {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .mode-btn, .ref-btn {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mode-btn:hover, .ref-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--border);
+      margin-top: 0;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+
+    /* Main Question Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 22px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .q-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .chem {
+      font-family: var(--font-mono);
+      font-size: 0.94em;
+      font-weight: 500;
+    }
+
+    /* Options */
+    .options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 13px 14px;
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-key {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn.selected .opt-key {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .option-btn.correct {
+      border-color: var(--correct-border);
+      background: var(--correct-bg);
+      color: var(--correct);
+    }
+
+    .option-btn.correct .opt-key {
+      background: var(--correct);
+      color: #FFFFFF;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--wrong-border);
+      background: var(--wrong-bg);
+      color: var(--wrong);
+    }
+
+    .option-btn.wrong .opt-key {
+      background: var(--wrong);
+      color: #FFFFFF;
+    }
+
+    /* Explanation Box */
+    .explanation {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      font-size: 0.94rem;
+      color: var(--ink);
+      display: none;
+    }
+
+    .explanation.visible {
+      display: block;
+    }
+
+    .explanation strong {
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+      border-color: var(--border-strong);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #163B2D;
+      border-color: #163B2D;
+    }
+
+    /* Compact Question Strip */
+    .q-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    .dot {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dot.current {
+      border-color: var(--ink);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .dot.answered {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .dot.dot-correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct);
+    }
+
+    .dot.dot-wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong);
+    }
+
+    .kbd-hint {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      margin-top: 14px;
+      font-family: var(--font-mono);
+    }
+
+    /* Result View */
+    .result-view {
+      display: none;
+    }
+
+    .result-view.active {
+      display: block;
+    }
+
+    .quiz-view.hidden {
+      display: none;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stat-val.is-correct { color: var(--correct); }
+    .stat-val.is-wrong { color: var(--wrong); }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      background: var(--surface);
+    }
+
+    .review-item.r-wrong {
+      border-left: 3px solid var(--wrong);
+    }
+
+    .review-item.r-correct {
+      border-left: 3px solid var(--correct);
+    }
+
+    .review-item.r-skip {
+      border-left: 3px solid var(--border-strong);
+    }
+
+    .review-q {
+      font-weight: 600;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .review-exp {
+      font-size: 0.86rem;
+      color: var(--ink);
+      background: var(--surface-muted);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-top: 6px;
+    }
+
+    /* Reference Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-head h2 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .formula-bar {
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      background: var(--surface-muted);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.ref-table th, table.ref-table td {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    table.ref-table th {
+      background: var(--surface-muted);
+      font-weight: 600;
+    }
+
+    table.ref-table td.num {
+      font-family: var(--font-mono);
+      text-align: center;
+    }
+
+    @media (max-width: 520px) {
+      .topbar {
+        flex-wrap: wrap;
+      }
+      .card {
+        padding: 18px 16px;
+      }
+      .q-text {
+        font-size: 1.08rem;
+      }
+      .score-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>আণবিক ভর ও তুল্য সংখ্যা</h1>
+        <span class="counter" id="qCounter">01 / 15</span>
+      </div>
+      <div class="topbar-controls">
+        <span class="timer" id="timerDisplay">00:00</span>
+        <button type="button" class="mode-btn active" id="modeToggleBtn" title="অনুশীলন বা পরীক্ষা মোড পরিবর্তন করুন">অনুশীলন</button>
+        <button type="button" class="ref-btn" id="openRefBtn">চার্ট</button>
+      </div>
+    </header>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <main id="quizView" class="quiz-view">
+      <section class="card" aria-live="polite">
+        <div class="q-meta">
+          <span class="q-tag" id="qTopic">তুল্য সংখ্যা</span>
+          <span id="modeNote">তাৎক্ষণিক উত্তর</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="options" id="optionsWrap"></div>
+        <div class="explanation" id="explanationBox"></div>
+      </section>
+
+      <div class="nav-row">
+        <button type="button" class="btn" id="prevBtn">পূর্ববর্তী</button>
+        <button type="button" class="btn btn-primary" id="nextBtn">পরবর্তী</button>
+      </div>
+
+      <nav class="q-strip" id="qStrip" aria-label="প্রশ্ন তালিকা"></nav>
+      <p class="kbd-hint">Keys: 1-4 বা A-D (উত্তর) · Left/Right (আগে/পরে)</p>
+    </main>
+
+    <section id="resultView" class="result-view card">
+      <h2 style="font-size: 1.15rem; font-weight: 700;">ফলাফল সারসংক্ষেপ</h2>
+      <div class="score-grid">
+        <div class="stat-box">
+          <div class="stat-val" id="resScore">0</div>
+          <div class="stat-lbl" id="resScoreLbl">স্কোর</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val is-correct" id="resRight">0</div>
+          <div class="stat-lbl">সঠিক</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val is-wrong" id="resWrong">0</div>
+          <div class="stat-lbl">ভুল</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="resSkip">0</div>
+          <div class="stat-lbl">স্কিপ</div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="retryAllBtn">আবার দিন (১৫টি)</button>
+        <button type="button" class="btn" id="retryWrongBtn">শুধু ভুল ও স্কিপ</button>
+      </div>
+
+      <div class="filter-row">
+        <button type="button" class="filter-btn active" data-filter="all" id="filterAllBtn">সবগুলো</button>
+        <button type="button" class="filter-btn" data-filter="wrong" id="filterWrongBtn">ভুল ও স্কিপ</button>
+      </div>
+
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </div>
+
+  <!-- Quick Reference Modal -->
+  <div class="modal-backdrop" id="refModal" role="dialog" aria-modal="true" aria-labelledby="refTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="refTitle">মনে রাখা জরুরি: আণবিক ভর ও তুল্য সংখ্যা</h2>
+        <button type="button" class="ref-btn" id="closeRefBtn">বন্ধ</button>
+      </div>
+      <div class="formula-bar">
+        n₁e₁ = n₂e₂ &nbsp;|&nbsp; V₁S₁e₁ = (W₂ / M₂) × e₂ &nbsp;|&nbsp; W₂ = (V₁S₁e₁M₂) / e₂
+      </div>
+      <table class="ref-table">
+        <thead>
+          <tr>
+            <th>মৌল / যৌগ</th>
+            <th style="text-align:center;">আণবিক ভর (M)</th>
+            <th style="text-align:center;">তুল্য সংখ্যা (e)</th>
+          </tr>
+        </thead>
+        <tbody id="refTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const REF_DATA = [
+      ["Fe (Fe → Fe²⁺)", "55.85", "2"],
+      ["Fe²⁺ (Fe²⁺ → Fe³⁺)", "55.85", "1"],
+      ["I₂", "254 (I = 127)", "2"],
+      ["K₂Cr₂O₇", "294", "6"],
+      ["KMnO₄", "158", "5"],
+      ["H₂O₂", "34", "2"],
+      ["Na₂S₂O₃", "158", "1"],
+      ["H₂C₂O₄", "90", "2"],
+      ["FeSO₄", "151.85", "1"],
+      ["H₂SO₄", "98", "2"],
+      ["H₃PO₄", "98", "3"],
+      ["HCl", "36.5", "1"],
+      ["HNO₃", "63", "1"],
+      ["NaOH", "40", "1"],
+      ["Na₂CO₃", "106", "2"]
+    ];
+
+    const ALL_QUESTIONS = [
+      {
+        id: 1,
+        topic: "জারক · তুল্য সংখ্যা",
+        q: "অম্লীয় মাধ্যমে <span class='chem'>K₂Cr₂O₇</span>-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["3", "5", "6", "2"],
+        ans: 2,
+        exp: "K₂Cr₂O₇-এ দুটি Cr⁶⁺ আয়ন Cr³⁺-এ বিজারিত হয়ে মোট ৬টি ইলেকট্রন গ্রহণ করে; তাই e = 6 (M = 294)।"
+      },
+      {
+        id: 2,
+        topic: "জারক · M ও e",
+        q: "অম্লীয় মাধ্যমে <span class='chem'>KMnO₄</span>-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
+        options: ["158 ও 5", "158 ও 6", "294 ও 5", "158 ও 3"],
+        ans: 0,
+        exp: "KMnO₄-এর আণবিক ভর 158 এবং অম্লীয় মাধ্যমে Mn⁷⁺ → Mn²⁺ হওয়ায় তুল্য সংখ্যা e = 5।"
+      },
+      {
+        id: 3,
+        topic: "আয়রন ট্র্যাপ",
+        q: "<span class='chem'>Fe²⁺ → Fe³⁺</span> রূপান্তরে <span class='chem'>Fe²⁺</span>-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["1", "2", "3", "5"],
+        ans: 0,
+        exp: "সতর্কতা: Fe → Fe²⁺ হলে e = 2, কিন্তু Fe²⁺ → Fe³⁺ বিক্রিয়ায় ১টি ইলেকট্রন ত্যাগ করায় e = 1।"
+      },
+      {
+        id: 4,
+        topic: "আয়রন · M ও e",
+        q: "ধাতব লোহা <span class='chem'>Fe</span> থেকে <span class='chem'>Fe²⁺</span> উৎপন্ন হলে এর পারমাণবিক ভর (<span class='chem'>M</span>) ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["55.85 ও 1", "55.85 ও 2", "151.85 ও 2", "55.85 ও 3"],
+        ans: 1,
+        exp: "Fe-এর পারমাণবিক ভর 55.85 এবং Fe → Fe²⁺ হতে ২টি ইলেকট্রন ত্যাগ করে বলে e = 2।"
+      },
+      {
+        id: 5,
+        topic: "বিজারক ট্র্যাপ",
+        q: "সোডিয়াম থায়োসালফেট (<span class='chem'>Na₂S₂O₃</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
+        options: ["158 ও 2", "158 ও 1", "106 ও 2", "158 ও 5"],
+        ans: 1,
+        exp: "KMnO₄-এর মতোই Na₂S₂O₃-এর আণবিক ভর 158, কিন্তু এর তুল্য সংখ্যা e = 1।"
+      },
+      {
+        id: 6,
+        topic: "তুলনা · M সমান",
+        q: "নিচের কোন দুটি এসিডের আণবিক ভর সমান (<span class='chem'>98</span>), কিন্তু তুল্য সংখ্যা ভিন্ন?",
+        options: ["H₂SO₄ ও H₃PO₄", "H₂SO₄ ও H₂C₂O₄", "HCl ও HNO₃", "H₃PO₄ ও HNO₃"],
+        ans: 0,
+        exp: "H₂SO₄ (M = 98, e = 2) এবং H₃PO₄ (M = 98, e = 3)—দুটোরই আণবিক ভর 98 কিন্তু e ভিন্ন।"
+      },
+      {
+        id: 7,
+        topic: "যৌগ · M ও e",
+        q: "হাইড্রোজেন পারঅক্সাইড (<span class='chem'>H₂O₂</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["34 ও 1", "34 ও 2", "18 ও 2", "36.5 ও 1"],
+        ans: 1,
+        exp: "H₂O₂-এর আণবিক ভর 34 এবং জারণ-বিজারণ বিক্রিয়ায় এর তুল্য সংখ্যা e = 2।"
+      },
+      {
+        id: 8,
+        topic: "প্রাইমারি স্ট্যান্ডার্ড",
+        q: "অনার্দ্র অক্সালিক এসিড (<span class='chem'>H₂C₂O₄</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["90 ও 2", "90 ও 1", "98 ও 2", "106 ও 2"],
+        ans: 0,
+        exp: "অনার্দ্র H₂C₂O₄-এর আণবিক ভর 90 এবং তুল্য সংখ্যা e = 2।"
+      },
+      {
+        id: 9,
+        topic: "বিজারক · FeSO₄",
+        q: "ফেরাস সালফেট (<span class='chem'>FeSO₄</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
+        options: ["151.85 ও 2", "151.85 ও 1", "55.85 ও 1", "158 ও 1"],
+        ans: 1,
+        exp: "FeSO₄-এর আণবিক ভর 151.85 এবং টাইট্রেশনে Fe²⁺ → Fe³⁺ হওয়ায় তুল্য সংখ্যা e = 1।"
+      },
+      {
+        id: 10,
+        topic: "প্রাইমারি স্ট্যান্ডার্ড",
+        q: "সোডিয়াম কার্বনেট (<span class='chem'>Na₂CO₃</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["106 ও 1", "106 ও 2", "84 ও 2", "40 ও 2"],
+        ans: 1,
+        exp: "Na₂CO₃-এর আণবিক ভর 106 এবং ক্ষারধর্মী লবণ হিসেবে এর তুল্য সংখ্যা e = 2।"
+      },
+      {
+        id: 11,
+        topic: "আয়োডোমিতি",
+        q: "আয়োডিন (<span class='chem'>I₂</span>)-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
+        options: ["1", "2", "4", "6"],
+        ans: 1,
+        exp: "I₂ + 2e⁻ → 2I⁻ বিক্রিয়ায় ২টি ইলেকট্রন বিনিময় হওয়ায় I₂-এর তুল্য সংখ্যা e = 2।"
+      },
+      {
+        id: 12,
+        topic: "এক-তুল্য যৌগ",
+        q: "নিচের কোন গুচ্ছের প্রতিটি যৌগের তুল্য সংখ্যা <span class='chem'>e = 1</span>?",
+        options: ["HCl, HNO₃, NaOH", "H₂SO₄, HCl, NaOH", "Na₂CO₃, HNO₃, NaOH", "H₃PO₄, HCl, FeSO₄"],
+        ans: 0,
+        exp: "HCl (M = 36.5), HNO₃ (M = 63) ও NaOH (M = 40)—তিনটিরই তুল্য সংখ্যা e = 1।"
+      },
+      {
+        id: 13,
+        topic: "গাণিতিক · ভেজাল নির্ণয়",
+        q: "<span class='chem'>10 g</span> অবিশুদ্ধ লোহা লঘু <span class='chem'>H₂SO₄</span>-এ দ্রবীভূত করে প্রাপ্ত দ্রবণকে জারিত করতে <span class='chem'>30 mL, 0.5 M K₂Cr₂O₇</span> প্রয়োজন। লোহাতে ভেজালের হার কত?",
+        options: ["50.27%", "57%", "49.73%", "43%"],
+        ans: 2,
+        exp: "W₂ = (V₁S₁e₁M₂)/e₂ = (0.03 × 0.5 × 6 × 55.85)/1 = 5.0265 g। ভেজাল = [(10 - 5.0265)/10] × 100% = 49.73%।"
+      },
+      {
+        id: 14,
+        topic: "গাণিতিক · n₁e₁ = n₂e₂",
+        q: "<span class='chem'>20 mL, 0.1 M KMnO₄</span> দ্রবণকে সম্পূর্ণ বিজারিত করতে <span class='chem'>0.2 M H₂C₂O₄</span> দ্রবণের কত আয়তন প্রয়োজন?",
+        options: ["10 mL", "20 mL", "25 mL", "50 mL"],
+        ans: 2,
+        exp: "V₁S₁e₁ = V₂S₂e₂ ⇒ 20 × 0.1 × 5 = V₂ × 0.2 × 2 ⇒ 10 = 0.4 × V₂ ⇒ V₂ = 25 mL।"
+      },
+      {
+        id: 15,
+        topic: "আদর্শ গ্যাস",
+        q: "আদর্শ গ্যাসের ক্ষেত্রে স্থির তাপমাত্রায় <span class='chem'>(dE / dV)ₜ</span>-এর মান কত?",
+        options: ["0", "1", "2", "3"],
+        ans: 0,
+        exp: "আদর্শ গ্যাসের অভ্যন্তরীণ শক্তি আয়তনের ওপর নির্ভরশীল নয়; তাই স্থির তাপমাত্রায় (dE/dV)ₜ = 0।"
+      }
+    ];
+
+    const KEYS = ["A", "B", "C", "D"];
+
+    let activeQuestions = ALL_QUESTIONS.slice();
+    let currentIndex = 0;
+    let answers = {}; // keyed by question id -> option index
+    let mode = "practice"; // "practice" | "exam"
+    let reviewFilter = "all";
+    let elapsedSec = 0;
+    let timerId = null;
+
+    // DOM refs
+    const qCounter = document.getElementById("qCounter");
+    const timerDisplay = document.getElementById("timerDisplay");
+    const modeToggleBtn = document.getElementById("modeToggleBtn");
+    const modeNote = document.getElementById("modeNote");
+    const progressFill = document.getElementById("progressFill");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const qTopic = document.getElementById("qTopic");
+    const qText = document.getElementById("qText");
+    const optionsWrap = document.getElementById("optionsWrap");
+    const explanationBox = document.getElementById("explanationBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const qStrip = document.getElementById("qStrip");
+
+    const resScore = document.getElementById("resScore");
+    const resScoreLbl = document.getElementById("resScoreLbl");
+    const resRight = document.getElementById("resRight");
+    const resWrong = document.getElementById("resWrong");
+    const resSkip = document.getElementById("resSkip");
+    const retryAllBtn = document.getElementById("retryAllBtn");
+    const retryWrongBtn = document.getElementById("retryWrongBtn");
+    const filterAllBtn = document.getElementById("filterAllBtn");
+    const filterWrongBtn = document.getElementById("filterWrongBtn");
+    const reviewList = document.getElementById("reviewList");
+
+    const openRefBtn = document.getElementById("openRefBtn");
+    const closeRefBtn = document.getElementById("closeRefBtn");
+    const refModal = document.getElementById("refModal");
+    const refTableBody = document.getElementById("refTableBody");
+
+    function pad2(n) {
+      return n < 10 ? "0" + n : "" + n;
+    }
+
+    function startTimer() {
+      if (timerId) clearInterval(timerId);
+      elapsedSec = 0;
+      timerDisplay.textContent = "00:00";
+      timerId = setInterval(() => {
+        elapsedSec += 1;
+        const m = Math.floor(elapsedSec / 60);
+        const s = elapsedSec % 60;
+        timerDisplay.textContent = pad2(m) + ":" + pad2(s);
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    function buildRefTable() {
+      refTableBody.innerHTML = REF_DATA.map(
+        (row) =>
+          "<tr><td class='chem'>" + row[0] + "</td><td class='num'>" + row[1] + "</td><td class='num'>" + row[2] + "</td></tr>"
+      ).join("");
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      const chosen = answers[q.id];
+      const hasAnswered = chosen !== undefined;
+
+      qCounter.textContent = pad2(currentIndex + 1) + " / " + pad2(total);
+      const answeredCount = activeQuestions.filter((item) => answers[item.id] !== undefined).length;
+      progressFill.style.width = ((answeredCount / total) * 100).toFixed(1) + "%";
+
+      qTopic.textContent = q.topic;
+      modeNote.textContent = mode === "practice" ? "তাৎক্ষণিক উত্তর" : "পরীক্ষা মোড (-0.25)";
+      qText.innerHTML = (currentIndex + 1) + ". " + q.q;
+
+      optionsWrap.innerHTML = "";
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (mode === "practice" && hasAnswered) {
+          btn.disabled = true;
+          if (idx === q.ans) {
+            btn.classList.add("correct");
+          } else if (idx === chosen) {
+            btn.classList.add("wrong");
+          }
+        } else if (mode === "exam" && idx === chosen) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = "<span class='opt-key'>" + KEYS[idx] + "</span><span>" + optText + "</span>";
+        btn.addEventListener("click", () => selectOption(idx));
+        optionsWrap.appendChild(btn);
+      });
+
+      if (mode === "practice" && hasAnswered) {
+        explanationBox.innerHTML = "<strong>ব্যাখ্যা:</strong>" + q.exp;
+        explanationBox.classList.add("visible");
+      } else {
+        explanationBox.classList.remove("visible");
+        explanationBox.innerHTML = "";
+      }
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.textContent = currentIndex === total - 1 ? "ফলাফল দেখুন" : "পরবর্তী";
+
+      renderStrip();
+    }
+
+    function renderStrip() {
+      qStrip.innerHTML = "";
+      activeQuestions.forEach((item, idx) => {
+        const d = document.createElement("button");
+        d.type = "button";
+        d.className = "dot";
+        d.textContent = idx + 1;
+        if (idx === currentIndex) d.classList.add("current");
+
+        const chosen = answers[item.id];
+        if (chosen !== undefined) {
+          if (mode === "practice") {
+            d.classList.add(chosen === item.ans ? "dot-correct" : "dot-wrong");
+          } else {
+            d.classList.add("answered");
+          }
+        }
+        d.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+        qStrip.appendChild(d);
+      });
+    }
+
+    function selectOption(optIdx) {
+      const q = activeQuestions[currentIndex];
+      if (mode === "practice" && answers[q.id] !== undefined) return;
+      answers[q.id] = optIdx;
+      renderQuestion();
+    }
+
+    function showResults() {
+      stopTimer();
+      quizView.classList.add("hidden");
+      resultView.classList.add("active");
+
+      let right = 0;
+      let wrong = 0;
+      let skip = 0;
+
+      activeQuestions.forEach((q) => {
+        const chosen = answers[q.id];
+        if (chosen === undefined) skip += 1;
+        else if (chosen === q.ans) right += 1;
+        else wrong += 1;
+      });
+
+      const finalScore = mode === "exam" ? (right - wrong * 0.25).toFixed(2) : right + "/" + activeQuestions.length;
+      resScore.textContent = finalScore;
+      resScoreLbl.textContent = mode === "exam" ? "নেট স্কোর (-0.25)" : "মোট স্কোর";
+      resRight.textContent = right;
+      resWrong.textContent = wrong;
+      resSkip.textContent = skip;
+
+      retryWrongBtn.disabled = wrong + skip === 0;
+      retryWrongBtn.textContent = "শুধু ভুল ও স্কিপ (" + (wrong + skip) + ")";
+
+      renderReview();
+    }
+
+    function renderReview() {
+      reviewList.innerHTML = "";
+      const items = activeQuestions.filter((q) => {
+        if (reviewFilter === "all") return true;
+        return answers[q.id] !== q.ans;
+      });
+
+      if (items.length === 0) {
+        reviewList.innerHTML = "<p style='color:var(--ink-muted); font-size:0.92rem;'>কোনো ভুল বা স্কিপ প্রশ্ন নেই।</p>";
+        return;
+      }
+
+      items.forEach((q, i) => {
+        const chosen = answers[q.id];
+        const isCorrect = chosen === q.ans;
+        const isSkip = chosen === undefined;
+
+        const div = document.createElement("div");
+        div.className = "review-item " + (isSkip ? "r-skip" : isCorrect ? "r-correct" : "r-wrong");
+
+        const userLabel = isSkip ? "স্কিপ" : KEYS[chosen] + ") " + q.options[chosen];
+        const ansLabel = KEYS[q.ans] + ") " + q.options[q.ans];
+
+        div.innerHTML =
+          "<div class='review-q'>" + (i + 1) + ". " + q.q + "</div>" +
+          "<div class='review-meta'>তোমার উত্তর: <strong>" + userLabel + "</strong> &nbsp;|&nbsp; সঠিক উত্তর: <strong>" + ansLabel + "</strong></div>" +
+          "<div class='review-exp'>" + q.exp + "</div>";
+        reviewList.appendChild(div);
+      });
+    }
+
+    function resetSession(questionsSubset) {
+      activeQuestions = questionsSubset.slice();
+      currentIndex = 0;
+      answers = {};
+      reviewFilter = "all";
+      filterAllBtn.classList.add("active");
+      filterWrongBtn.classList.remove("active");
+      resultView.classList.remove("active");
+      quizView.classList.remove("hidden");
+      startTimer();
+      renderQuestion();
+    }
+
+    // Event Listeners
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    });
+
+    modeToggleBtn.addEventListener("click", () => {
+      mode = mode === "practice" ? "exam" : "practice";
+      modeToggleBtn.textContent = mode === "practice" ? "অনুশীলন" : "পরীক্ষা";
+      modeToggleBtn.classList.toggle("active", mode === "practice");
+      resetSession(activeQuestions);
+    });
+
+    retryAllBtn.addEventListener("click", () => resetSession(ALL_QUESTIONS));
+
+    retryWrongBtn.addEventListener("click", () => {
+      const subset = activeQuestions.filter((q) => answers[q.id] !== q.ans);
+      if (subset.length > 0) resetSession(subset);
+    });
+
+    filterAllBtn.addEventListener("click", () => {
+      reviewFilter = "all";
+      filterAllBtn.classList.add("active");
+      filterWrongBtn.classList.remove("active");
+      renderReview();
+    });
+
+    filterWrongBtn.addEventListener("click", () => {
+      reviewFilter = "wrong";
+      filterWrongBtn.classList.add("active");
+      filterAllBtn.classList.remove("active");
+      renderReview();
+    });
+
+    openRefBtn.addEventListener("click", () => refModal.classList.add("open"));
+    closeRefBtn.addEventListener("click", () => refModal.classList.remove("open"));
+    refModal.addEventListener("click", (e) => {
+      if (e.target === refModal) refModal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (refModal.classList.contains("open")) {
+        if (e.key === "Escape") refModal.classList.remove("open");
+        return;
+      }
+      if (resultView.classList.contains("active")) return;
+
+      const k = e.key.toLowerCase();
+      if (k === "1" || k === "a") selectOption(0);
+      else if (k === "2" || k === "b") selectOption(1);
+      else if (k === "3" || k === "c") selectOption(2);
+      else if (k === "4" || k === "d") selectOption(3);
+      else if (e.key === "ArrowRight" || e.key === "Enter") nextBtn.click();
+      else if (e.key === "ArrowLeft") prevBtn.click();
+    });
+
+    // Init
+    buildRefTable();
+    startTimer();
+    renderQuestion();
+  </script>
+</body>
+</html>
