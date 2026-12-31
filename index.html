@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>আণবিক ভর ও তুল্য সংখ্যা — ১৫ MCQ</title>
+  <title>কৃষি গুচ্ছ রসায়ন — ২০ MCQ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -25,6 +25,8 @@
       --wrong: #991B1B;
       --wrong-bg: #FEF2F2;
       --wrong-border: #FCA5A5;
+      --hard-bg: #FEF3C7;
+      --hard-ink: #92400E;
       --radius: 10px;
       --font-sans: 'Hind Siliguri', -apple-system, BlinkMacSystemFont, 'Noto Sans Bengali', sans-serif;
       --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -135,7 +137,6 @@
       width: 100%;
       height: 3px;
       background: var(--border);
-      margin-top: 0;
       margin-bottom: 20px;
       overflow: hidden;
     }
@@ -159,32 +160,45 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 12px;
       font-size: 0.8rem;
       color: var(--ink-muted);
     }
 
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .q-tag {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 500;
+      font-size: 0.76rem;
+      font-weight: 600;
       padding: 2px 8px;
       border-radius: 4px;
       background: var(--surface-muted);
       color: var(--ink-muted);
     }
 
+    .q-tag.is-hard {
+      background: var(--hard-bg);
+      color: var(--hard-ink);
+    }
+
     .q-text {
-      font-size: 1.2rem;
+      font-size: 1.16rem;
       font-weight: 600;
-      line-height: 1.55;
+      line-height: 1.6;
       color: var(--ink);
       margin-bottom: 20px;
     }
 
     .chem {
       font-family: var(--font-mono);
-      font-size: 0.94em;
+      font-size: 0.92em;
       font-weight: 500;
     }
 
@@ -206,7 +220,7 @@
       border-radius: 8px;
       padding: 13px 14px;
       font-family: var(--font-sans);
-      font-size: 1.02rem;
+      font-size: 1.01rem;
       font-weight: 500;
       color: var(--ink);
       cursor: pointer;
@@ -276,7 +290,7 @@
       background: var(--surface-muted);
       border-left: 3px solid var(--accent);
       border-radius: 4px;
-      font-size: 0.94rem;
+      font-size: 0.93rem;
       color: var(--ink);
       display: none;
     }
@@ -478,17 +492,9 @@
       background: var(--surface);
     }
 
-    .review-item.r-wrong {
-      border-left: 3px solid var(--wrong);
-    }
-
-    .review-item.r-correct {
-      border-left: 3px solid var(--correct);
-    }
-
-    .review-item.r-skip {
-      border-left: 3px solid var(--border-strong);
-    }
+    .review-item.r-wrong { border-left: 3px solid var(--wrong); }
+    .review-item.r-correct { border-left: 3px solid var(--correct); }
+    .review-item.r-skip { border-left: 3px solid var(--border-strong); }
 
     .review-q {
       font-weight: 600;
@@ -511,7 +517,7 @@
       margin-top: 6px;
     }
 
-    /* Reference Modal */
+    /* Formula Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -531,7 +537,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      max-width: 520px;
+      max-width: 540px;
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
@@ -550,16 +556,6 @@
       font-weight: 700;
     }
 
-    .formula-bar {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      background: var(--surface-muted);
-      padding: 10px 12px;
-      border-radius: 6px;
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-
     table.ref-table {
       width: 100%;
       border-collapse: collapse;
@@ -568,18 +564,13 @@
 
     table.ref-table th, table.ref-table td {
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 7px 10px;
       text-align: left;
     }
 
     table.ref-table th {
       background: var(--surface-muted);
       font-weight: 600;
-    }
-
-    table.ref-table td.num {
-      font-family: var(--font-mono);
-      text-align: center;
     }
 
     @media (max-width: 520px) {
@@ -590,7 +581,7 @@
         padding: 18px 16px;
       }
       .q-text {
-        font-size: 1.08rem;
+        font-size: 1.06rem;
       }
       .score-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -605,13 +596,13 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <h1>আণবিক ভর ও তুল্য সংখ্যা</h1>
-        <span class="counter" id="qCounter">01 / 15</span>
+        <h1>কৃষি গুচ্ছ রসায়ন</h1>
+        <span class="counter" id="qCounter">01 / 20</span>
       </div>
       <div class="topbar-controls">
         <span class="timer" id="timerDisplay">00:00</span>
         <button type="button" class="mode-btn active" id="modeToggleBtn" title="অনুশীলন বা পরীক্ষা মোড পরিবর্তন করুন">অনুশীলন</button>
-        <button type="button" class="ref-btn" id="openRefBtn">চার্ট</button>
+        <button type="button" class="ref-btn" id="openRefBtn">সূত্র</button>
       </div>
     </header>
 
@@ -622,7 +613,11 @@
     <main id="quizView" class="quiz-view">
       <section class="card" aria-live="polite">
         <div class="q-meta">
-          <span class="q-tag" id="qTopic">তুল্য সংখ্যা</span>
+          <div class="q-tags">
+            <span class="q-tag" id="qPaper">১ম পত্র</span>
+            <span class="q-tag" id="qDiff">Medium</span>
+            <span class="q-tag" id="qRepeat">৬ সেশন</span>
+          </div>
           <span id="modeNote">তাৎক্ষণিক উত্তর</span>
         </div>
         <div class="q-text" id="qText"></div>
@@ -661,7 +656,7 @@
       </div>
 
       <div class="result-actions">
-        <button type="button" class="btn btn-primary" id="retryAllBtn">আবার দিন (১৫টি)</button>
+        <button type="button" class="btn btn-primary" id="retryAllBtn">আবার দিন (২০টি)</button>
         <button type="button" class="btn" id="retryWrongBtn">শুধু ভুল ও স্কিপ</button>
       </div>
 
@@ -674,22 +669,18 @@
     </section>
   </div>
 
-  <!-- Quick Reference Modal -->
+  <!-- Quick Formula Sheet Modal -->
   <div class="modal-backdrop" id="refModal" role="dialog" aria-modal="true" aria-labelledby="refTitle">
     <div class="modal">
       <div class="modal-head">
-        <h2 id="refTitle">মনে রাখা জরুরি: আণবিক ভর ও তুল্য সংখ্যা</h2>
+        <h2 id="refTitle">দ্রুত সূত্র তালিকা (কৃষি গুচ্ছ রসায়ন)</h2>
         <button type="button" class="ref-btn" id="closeRefBtn">বন্ধ</button>
-      </div>
-      <div class="formula-bar">
-        n₁e₁ = n₂e₂ &nbsp;|&nbsp; V₁S₁e₁ = (W₂ / M₂) × e₂ &nbsp;|&nbsp; W₂ = (V₁S₁e₁M₂) / e₂
       </div>
       <table class="ref-table">
         <thead>
           <tr>
-            <th>মৌল / যৌগ</th>
-            <th style="text-align:center;">আণবিক ভর (M)</th>
-            <th style="text-align:center;">তুল্য সংখ্যা (e)</th>
+            <th>টপিক</th>
+            <th>সূত্র / সম্পর্ক</th>
           </tr>
         </thead>
         <tbody id="refTableBody"></tbody>
@@ -699,143 +690,318 @@
 
   <script>
     const REF_DATA = [
-      ["Fe (Fe → Fe²⁺)", "55.85", "2"],
-      ["Fe²⁺ (Fe²⁺ → Fe³⁺)", "55.85", "1"],
-      ["I₂", "254 (I = 127)", "2"],
-      ["K₂Cr₂O₇", "294", "6"],
-      ["KMnO₄", "158", "5"],
-      ["H₂O₂", "34", "2"],
-      ["Na₂S₂O₃", "158", "1"],
-      ["H₂C₂O₄", "90", "2"],
-      ["FeSO₄", "151.85", "1"],
-      ["H₂SO₄", "98", "2"],
-      ["H₃PO₄", "98", "3"],
-      ["HCl", "36.5", "1"],
-      ["HNO₃", "63", "1"],
-      ["NaOH", "40", "1"],
-      ["Na₂CO₃", "106", "2"]
+      ["দ্রাব্যতা গুণফল", "K<sub>sp</sub> = [Mg<sup>2+</sup>][OH<sup>−</sup>]<sup>2</sup> · pH + pOH = 14"],
+      ["ক্ষারীয় বাফার", "pOH = pK<sub>b</sub> + log([লবণ]/[ক্ষার]) · pH = 14 − pOH"],
+      ["সাম্যধ্রুবক", "K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn</sup> (R = 0.0821 L·atm·mol<sup>−1</sup>·K<sup>−1</sup>)"],
+      ["১ম ক্রম অর্ধায়ু", "অবশিষ্ট অংশ = (1/2)<sup>n</sup> ⇒ t = n × t<sub>1/2</sub>"],
+      ["RMS বেগ", "c<sub>rms</sub> = √(3RT / M) ⇒ T<sub>1</sub>/M<sub>1</sub> = T<sub>2</sub>/M<sub>2</sub>"],
+      ["আংশিক চাপ", "P<sub>i</sub> = (P<sub>1</sub>V<sub>1</sub>) / (V<sub>1</sub> + V<sub>2</sub>) · P<sub>মোট</sub> = ΣP<sub>i</sub>"],
+      ["ppm → মোলারিটি", "M = (ppm × 10<sup>−3</sup>) / আণবিক ভর"],
+      ["রেডক্স টাইট্রেশন", "n<sub>1</sub>e<sub>1</sub> = n<sub>2</sub>e<sub>2</sub> (KMnO<sub>4</sub>: e=5, Fe<sup>2+</sup>: e=1)"],
+      ["প্রমাণ কোষ বিভব", "E°<sub>cell</sub> = E°<sub>ক্যাথোড</sub> − E°<sub>অ্যানোড</sub> (সহগ দিয়ে গুণ হয় না)"],
+      ["ফ্যারাডে সূত্র", "Q = It · n(e<sup>−</sup>) = Q / 96500 · STP আয়তন = n × 22400 mL"]
     ];
 
     const ALL_QUESTIONS = [
       {
         id: 1,
-        topic: "জারক · তুল্য সংখ্যা",
-        q: "অম্লীয় মাধ্যমে <span class='chem'>K₂Cr₂O₇</span>-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["3", "5", "6", "2"],
-        ans: 2,
-        exp: "K₂Cr₂O₇-এ দুটি Cr⁶⁺ আয়ন Cr³⁺-এ বিজারিত হয়ে মোট ৬টি ইলেকট্রন গ্রহণ করে; তাই e = 6 (M = 294)।"
+        paper: "১ম পত্র · গুণগত রসায়ন",
+        diff: "Medium",
+        repeat: "৬ সেশন",
+        q: "নিচের কোন আয়নটিতে <strong>সর্বাধিক সংখ্যক বিজোড় ইলেকট্রন</strong> বিদ্যমান?",
+        options: [
+          "<span class='chem'>Cr<sup>3+</sup></span>",
+          "<span class='chem'>Mn<sup>2+</sup></span>",
+          "<span class='chem'>Fe<sup>2+</sup></span>",
+          "<span class='chem'>Ni<sup>2+</sup></span>"
+        ],
+        ans: 1,
+        exp: "Cr<sup>3+</sup> (3d<sup>3</sup>: ৩টি), Mn<sup>2+</sup> (3d<sup>5</sup>: ৫টি), Fe<sup>2+</sup> (3d<sup>6</sup>: ৪টি) এবং Ni<sup>2+</sup> (3d<sup>8</sup>: ২টি) বিজোড় ইলেকট্রন থাকে। অর্ধপূর্ণ 3d<sup>5</sup>-এর জন্য Mn<sup>2+</sup> সর্বাধিক বিজোড় ইলেকট্রনযুক্ত।"
       },
       {
         id: 2,
-        topic: "জারক · M ও e",
-        q: "অম্লীয় মাধ্যমে <span class='chem'>KMnO₄</span>-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
-        options: ["158 ও 5", "158 ও 6", "294 ও 5", "158 ও 3"],
-        ans: 0,
-        exp: "KMnO₄-এর আণবিক ভর 158 এবং অম্লীয় মাধ্যমে Mn⁷⁺ → Mn²⁺ হওয়ায় তুল্য সংখ্যা e = 5।"
+        paper: "১ম পত্র · গুণগত রসায়ন",
+        diff: "Hard",
+        repeat: "৩+৫ সেশন",
+        q: "<span class='chem'>25°C</span> তাপমাত্রায় <span class='chem'>Mg(OH)<sub>2</sub></span>-এর দ্রাব্যতা গুণফল <span class='chem'>K<sub>sp</sub> = 4.0 × 10<sup>−12</sup> mol<sup>3</sup>L<sup>−3</sup></span>। কোনো জলীয় দ্রবণের <span class='chem'>pH = 11</span> হলে, অধঃক্ষেপ সৃষ্টি না করে দ্রবণটিতে <span class='chem'>Mg<sup>2+</sup></span> আয়নের সর্বোচ্চ মোলার ঘনমাত্রা (<span class='chem'>mol L<sup>−1</sup></span>) কত হতে পারে?",
+        options: [
+          "<span class='chem'>4.0 × 10<sup>−3</sup></span>",
+          "<span class='chem'>4.0 × 10<sup>−9</sup></span>",
+          "<span class='chem'>4.0 × 10<sup>−6</sup></span>",
+          "<span class='chem'>4.0 × 10<sup>−1</sup></span>"
+        ],
+        ans: 2,
+        exp: "pOH = 14 − 11 = 3 ⇒ [OH<sup>−</sup>] = 10<sup>−3</sup> M। তাই [Mg<sup>2+</sup>]<sub>max</sub> = K<sub>sp</sub> / [OH<sup>−</sup>]<sup>2</sup> = (4.0 × 10<sup>−12</sup>) / (10<sup>−3</sup>)<sup>2</sup> = 4.0 × 10<sup>−6</sup> mol L<sup>−1</sup>।"
       },
       {
         id: 3,
-        topic: "আয়রন ট্র্যাপ",
-        q: "<span class='chem'>Fe²⁺ → Fe³⁺</span> রূপান্তরে <span class='chem'>Fe²⁺</span>-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["1", "2", "3", "5"],
-        ans: 0,
-        exp: "সতর্কতা: Fe → Fe²⁺ হলে e = 2, কিন্তু Fe²⁺ → Fe³⁺ বিক্রিয়ায় ১টি ইলেকট্রন ত্যাগ করায় e = 1।"
+        paper: "১ম পত্র · গুণগত রসায়ন",
+        diff: "Medium",
+        repeat: "৪ সেশন",
+        q: "নিচের কোন <strong>আয়ন — শনাক্তকারী বিকারক — অধঃক্ষেপের বর্ণ</strong> জোড়াটি <strong>সঠিক নয়</strong>?",
+        options: [
+          "<span class='chem'>NH<sub>4</sub><sup>+</sup></span> — নেসলার বিকারক — বাদামি অধঃক্ষেপ",
+          "<span class='chem'>Pb<sup>2+</sup></span> — <span class='chem'>K<sub>2</sub>CrO<sub>4</sub></span> দ্রবণ — হলুদ অধঃক্ষেপ",
+          "<span class='chem'>Cd<sup>2+</sup></span> — লঘু <span class='chem'>HCl</span> মিশ্রিত <span class='chem'>H<sub>2</sub>S</span> — হলুদ অধঃক্ষেপ",
+          "<span class='chem'>Cu<sup>2+</sup></span> — লঘু <span class='chem'>HCl</span> মিশ্রিত <span class='chem'>H<sub>2</sub>S</span> — সাদা অধঃক্ষেপ"
+        ],
+        ans: 3,
+        exp: "লঘু HCl মিশ্রিত দ্রবণে H<sub>2</sub>S চালনা করলে Cu<sup>2+</sup> আয়ন CuS-এর <strong>কালো</strong> অধঃক্ষেপ সৃষ্টি করে, সাদা নয়।"
       },
       {
         id: 4,
-        topic: "আয়রন · M ও e",
-        q: "ধাতব লোহা <span class='chem'>Fe</span> থেকে <span class='chem'>Fe²⁺</span> উৎপন্ন হলে এর পারমাণবিক ভর (<span class='chem'>M</span>) ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["55.85 ও 1", "55.85 ও 2", "151.85 ও 2", "55.85 ও 3"],
-        ans: 1,
-        exp: "Fe-এর পারমাণবিক ভর 55.85 এবং Fe → Fe²⁺ হতে ২টি ইলেকট্রন ত্যাগ করে বলে e = 2।"
+        paper: "১ম পত্র · পর্যায়বৃত্ত ধর্ম",
+        diff: "Medium",
+        repeat: "৪+ সেশন",
+        q: "হ্যালোজেন মৌলসমূহের (<span class='chem'>F, Cl, Br, I</span>) <strong>ইলেকট্রন আসক্তি</strong> (মুক্ত শক্তির পরম মান অনুযায়ী) এবং <strong>তড়িৎ ঋণাত্মকতার</strong> সঠিক ক্রম যথাক্রমে কোনটি?",
+        options: [
+          "<span class='chem'>Cl > F > Br > I</span> এবং <span class='chem'>F > Cl > Br > I</span>",
+          "<span class='chem'>F > Cl > Br > I</span> এবং <span class='chem'>Cl > F > Br > I</span>",
+          "<span class='chem'>Cl > F > I > Br</span> এবং <span class='chem'>F > Cl > Br > I</span>",
+          "<span class='chem'>F > Cl > Br > I</span> এবং <span class='chem'>F > Cl > Br > I</span>"
+        ],
+        ans: 0,
+        exp: "F-এর ক্ষুদ্র আকারে 2p ইলেকট্রন মেঘের আন্তঃবিকর্ষণের কারণে এর ইলেকট্রন আসক্তি Cl-এর চেয়ে কম (Cl > F > Br > I), কিন্তু তড়িৎ ঋণাত্মকতা F-এরই সর্বোচ্চ।"
       },
       {
         id: 5,
-        topic: "বিজারক ট্র্যাপ",
-        q: "সোডিয়াম থায়োসালফেট (<span class='chem'>Na₂S₂O₃</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
-        options: ["158 ও 2", "158 ও 1", "106 ও 2", "158 ও 5"],
-        ans: 1,
-        exp: "KMnO₄-এর মতোই Na₂S₂O₃-এর আণবিক ভর 158, কিন্তু এর তুল্য সংখ্যা e = 1।"
+        paper: "১ম পত্র · রাসায়নিক বন্ধন",
+        diff: "Hard",
+        repeat: "৫ সেশন",
+        q: "নিচের অণু ও আয়নগুলোর <strong>বন্ধন কোণের ক্রমহ্রাসমান (বড় থেকে ছোট)</strong> সঠিক ক্রম কোনটি?",
+        options: [
+          "<span class='chem'>BF<sub>3</sub> > NH<sub>4</sub><sup>+</sup> > NH<sub>3</sub> > H<sub>2</sub>O</span>",
+          "<span class='chem'>NH<sub>4</sub><sup>+</sup> > BF<sub>3</sub> > NH<sub>3</sub> > H<sub>2</sub>O</span>",
+          "<span class='chem'>BF<sub>3</sub> > NH<sub>3</sub> > NH<sub>4</sub><sup>+</sup> > H<sub>2</sub>O</span>",
+          "<span class='chem'>BF<sub>3</sub> > NH<sub>4</sub><sup>+</sup> > H<sub>2</sub>O > NH<sub>3</sub></span>"
+        ],
+        ans: 0,
+        exp: "বন্ধন কোণ যথাক্রমে BF<sub>3</sub> (120°, sp<sup>2</sup>, ০ নিঃসঙ্গ জোড়) > NH<sub>4</sub><sup>+</sup> (109.5°, sp<sup>3</sup>, ০ জোড়) > NH<sub>3</sub> (107°, ১ জোড়) > H<sub>2</sub>O (104.5°, ২ জোড়)।"
       },
       {
         id: 6,
-        topic: "তুলনা · M সমান",
-        q: "নিচের কোন দুটি এসিডের আণবিক ভর সমান (<span class='chem'>98</span>), কিন্তু তুল্য সংখ্যা ভিন্ন?",
-        options: ["H₂SO₄ ও H₃PO₄", "H₂SO₄ ও H₂C₂O₄", "HCl ও HNO₃", "H₃PO₄ ও HNO₃"],
-        ans: 0,
-        exp: "H₂SO₄ (M = 98, e = 2) এবং H₃PO₄ (M = 98, e = 3)—দুটোরই আণবিক ভর 98 কিন্তু e ভিন্ন।"
+        paper: "১ম পত্র · রাসায়নিক বন্ধন",
+        diff: "Medium",
+        repeat: "৫ সেশন",
+        q: "নিচের কোন জোড়াটির ক্ষেত্রে <strong>প্রথম যৌগটি আন্তঃআণবিক হাইড্রোজেন বন্ধন গঠন করে</strong> এবং <strong>দ্বিতীয় যৌগটির নিট ডাইপোল মোমেন্ট শূন্য</strong>?",
+        options: [
+          "<span class='chem'>H<sub>2</sub>S</span> ও <span class='chem'>CHF<sub>3</sub></span>",
+          "<span class='chem'>C<sub>2</sub>H<sub>5</sub>OH</span> ও <span class='chem'>CF<sub>4</sub></span>",
+          "<span class='chem'>CH<sub>3</sub>CHO</span> ও <span class='chem'>NH<sub>3</sub></span>",
+          "<span class='chem'>HCl</span> ও <span class='chem'>H<sub>2</sub>O</span>"
+        ],
+        ans: 1,
+        exp: "C<sub>2</sub>H<sub>5</sub>OH-এ −OH মূলক থাকায় আন্তঃআণবিক H-বন্ধন গঠিত হয় এবং সুষম চতুস্তলকীয় CF<sub>4</sub>-এ চারটি C–F বন্ধনের ভেক্টর পরস্পরকে প্রশমিত করে নিট ডাইপোল মোমেন্ট শূন্য করে।"
       },
       {
         id: 7,
-        topic: "যৌগ · M ও e",
-        q: "হাইড্রোজেন পারঅক্সাইড (<span class='chem'>H₂O₂</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["34 ও 1", "34 ও 2", "18 ও 2", "36.5 ও 1"],
-        ans: 1,
-        exp: "H₂O₂-এর আণবিক ভর 34 এবং জারণ-বিজারণ বিক্রিয়ায় এর তুল্য সংখ্যা e = 2।"
+        paper: "১ম পত্র · রাসায়নিক পরিবর্তন",
+        diff: "Hard",
+        repeat: "৫ সেশন",
+        q: "<span class='chem'>0.2 M NH<sub>3</sub></span> দ্রবণের <span class='chem'>100 mL</span>-এর সাথে <span class='chem'>0.4 M NH<sub>4</sub>Cl</span> দ্রবণের <span class='chem'>100 mL</span> মিশ্রিত করে বাফার তৈরি করা হলো। <span class='chem'>NH<sub>3</sub></span>-এর <span class='chem'>pK<sub>b</sub> = 4.75</span> হলে (<span class='chem'>log 2 ≈ 0.30</span>), মিশ্রণের <strong>pH</strong> কত?",
+        options: [
+          "<span class='chem'>5.05</span>",
+          "<span class='chem'>4.45</span>",
+          "<span class='chem'>9.55</span>",
+          "<span class='chem'>8.95</span>"
+        ],
+        ans: 3,
+        exp: "সমআয়তন মেশানোর পর [NH<sub>3</sub>] = 0.1 M ও [NH<sub>4</sub>Cl] = 0.2 M। pOH = 4.75 + log(0.2/0.1) = 5.051 ⇒ pH = 14 − 5.051 = 8.95 (সরাসরি 5.05 দাগানোই প্রধান ফাঁদ)।"
       },
       {
         id: 8,
-        topic: "প্রাইমারি স্ট্যান্ডার্ড",
-        q: "অনার্দ্র অক্সালিক এসিড (<span class='chem'>H₂C₂O₄</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["90 ও 2", "90 ও 1", "98 ও 2", "106 ও 2"],
-        ans: 0,
-        exp: "অনার্দ্র H₂C₂O₄-এর আণবিক ভর 90 এবং তুল্য সংখ্যা e = 2।"
+        paper: "১ম পত্র · রাসায়নিক পরিবর্তন",
+        diff: "Hard",
+        repeat: "৪+ সেশন",
+        q: "<span class='chem'>27°C</span> তাপমাত্রায় <span class='chem'>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2NO<sub>2</sub>(g)</span> বিক্রিয়াটির <span class='chem'>K<sub>c</sub> = 0.05 mol L<sup>−1</sup></span> হলে, <strong>K<sub>p</sub>-এর মান ও একক</strong> কত? (<span class='chem'>R = 0.0821 L·atm·mol<sup>−1</sup>·K<sup>−1</sup></span>)",
+        options: [
+          "<span class='chem'>0.11 atm</span>",
+          "<span class='chem'>1.23 atm</span>",
+          "<span class='chem'>1.23 atm<sup>−1</sup></span>",
+          "<span class='chem'>0.002 atm</span>"
+        ],
+        ans: 1,
+        exp: "Δn = 2 − 1 = +1 এবং T = 300 K। K<sub>p</sub> = K<sub>c</sub>(RT)<sup>Δn</sup> = 0.05 × (0.0821 × 300)<sup>1</sup> = 1.2315 ≈ 1.23 atm।"
       },
       {
         id: 9,
-        topic: "বিজারক · FeSO₄",
-        q: "ফেরাস সালফেট (<span class='chem'>FeSO₄</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) যথাক্রমে কত?",
-        options: ["151.85 ও 2", "151.85 ও 1", "55.85 ও 1", "158 ও 1"],
-        ans: 1,
-        exp: "FeSO₄-এর আণবিক ভর 151.85 এবং টাইট্রেশনে Fe²⁺ → Fe³⁺ হওয়ায় তুল্য সংখ্যা e = 1।"
+        paper: "১ম পত্র · রাসায়নিক পরিবর্তন",
+        diff: "Medium",
+        repeat: "৫ সেশন",
+        q: "একটি প্রথম ক্রম বিক্রিয়ার অর্ধায়ু <span class='chem'>20 মিনিট</span>। বিক্রিয়াটির <strong>87.5% সম্পন্ন হতে</strong> কত সময় লাগবে?",
+        options: [
+          "35 মিনিট",
+          "40 মিনিট",
+          "60 মিনিট",
+          "80 মিনিট"
+        ],
+        ans: 2,
+        exp: "87.5% সম্পন্ন হলে অবশিষ্ট থাকে 12.5% = 1/8 = (1/2)<sup>3</sup>, অর্থাৎ ৩টি অর্ধায়ু সময় লাগবে: 3 × 20 = 60 মিনিট।"
       },
       {
         id: 10,
-        topic: "প্রাইমারি স্ট্যান্ডার্ড",
-        q: "সোডিয়াম কার্বনেট (<span class='chem'>Na₂CO₃</span>)-এর আণবিক ভর ও তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["106 ও 1", "106 ও 2", "84 ও 2", "40 ও 2"],
-        ans: 1,
-        exp: "Na₂CO₃-এর আণবিক ভর 106 এবং ক্ষারধর্মী লবণ হিসেবে এর তুল্য সংখ্যা e = 2।"
+        paper: "১ম পত্র · রাসায়নিক পরিবর্তন",
+        diff: "Hard",
+        repeat: "৫ সেশন",
+        q: "<span class='chem'>25°C</span> তাপমাত্রায় পূর্ণ আয়নায়িত <span class='chem'>0.005 M H<sub>2</sub>SO<sub>4</sub></span> দ্রবণের <strong>pH</strong> এবং <span class='chem'>pH = 5</span> বিশিষ্ট অপর দ্রবণের তুলনায় এর <strong>অম্লত্ব (<span class='chem'>[H<sup>+</sup>]</span> ঘনমাত্রা) কত গুণ বেশি</strong>?",
+        options: [
+          "<span class='chem'>pH = 2.30</span> এবং 500 গুণ",
+          "<span class='chem'>pH = 2.00</span> এবং 100 গুণ",
+          "<span class='chem'>pH = 2.00</span> এবং 1000 গুণ",
+          "<span class='chem'>pH = 3.00</span> এবং 100 গুণ"
+        ],
+        ans: 2,
+        exp: "দ্বিক্ষারকীয় H<sub>2</sub>SO<sub>4</sub>-এ [H<sup>+</sup>] = 2 × 0.005 = 10<sup>−2</sup> M ⇒ pH = 2.00। অনুপাত = 10<sup>−2</sup> / 10<sup>−5</sup> = 10<sup>3</sup> = 1000 গুণ বেশি অম্লীয়।"
       },
       {
         id: 11,
-        topic: "আয়োডোমিতি",
-        q: "আয়োডিন (<span class='chem'>I₂</span>)-এর তুল্য সংখ্যা (<span class='chem'>e</span>) কত?",
-        options: ["1", "2", "4", "6"],
-        ans: 1,
-        exp: "I₂ + 2e⁻ → 2I⁻ বিক্রিয়ায় ২টি ইলেকট্রন বিনিময় হওয়ায় I₂-এর তুল্য সংখ্যা e = 2।"
+        paper: "২য় পত্র · পরিবেশ রসায়ন",
+        diff: "Medium",
+        repeat: "৬ সেশন",
+        q: "কোন তাপমাত্রায় <span class='chem'>SO<sub>2</sub></span> গ্যাস অণুর মূল গড় বর্গবেগ (RMS বেগ) <span class='chem'>27°C</span> তাপমাত্রায় <span class='chem'>CH<sub>4</sub></span> গ্যাস অণুর সমান হবে? (<span class='chem'>0°C = 273 K</span>)",
+        options: [
+          "<span class='chem'>108°C</span>",
+          "<span class='chem'>600°C</span>",
+          "<span class='chem'>927°C</span>",
+          "<span class='chem'>1200°C</span>"
+        ],
+        ans: 2,
+        exp: "RMS বেগ সমান হলে T<sub>SO2</sub>/64 = 300/16 ⇒ T<sub>SO2</sub> = 1200 K = (1200 − 273)°C = 927°C।"
       },
       {
         id: 12,
-        topic: "এক-তুল্য যৌগ",
-        q: "নিচের কোন গুচ্ছের প্রতিটি যৌগের তুল্য সংখ্যা <span class='chem'>e = 1</span>?",
-        options: ["HCl, HNO₃, NaOH", "H₂SO₄, HCl, NaOH", "Na₂CO₃, HNO₃, NaOH", "H₃PO₄, HCl, FeSO₄"],
+        paper: "২য় পত্র · পরিবেশ রসায়ন",
+        diff: "Hard",
+        repeat: "৬ সেশন",
+        q: "স্থির তাপমাত্রায় <span class='chem'>2.0 L</span> ফ্লাস্কে <span class='chem'>4.5 atm</span> চাপে <span class='chem'>N<sub>2</sub></span> এবং <span class='chem'>3.0 L</span> ফ্লাস্কে <span class='chem'>2.0 atm</span> চাপে <span class='chem'>O<sub>2</sub></span> আছে। স্টপকর্ক খুলে মিশ্রিত করলে <span class='chem'>N<sub>2</sub></span>-এর <strong>আংশিক চাপ</strong> ও <strong>মোট চাপ</strong> যথাক্রমে কত?",
+        options: [
+          "<span class='chem'>1.8 atm</span> ও <span class='chem'>3.0 atm</span>",
+          "<span class='chem'>1.2 atm</span> ও <span class='chem'>3.0 atm</span>",
+          "<span class='chem'>2.25 atm</span> ও <span class='chem'>3.25 atm</span>",
+          "<span class='chem'>1.5 atm</span> ও <span class='chem'>3.25 atm</span>"
+        ],
         ans: 0,
-        exp: "HCl (M = 36.5), HNO₃ (M = 63) ও NaOH (M = 40)—তিনটিরই তুল্য সংখ্যা e = 1।"
+        exp: "মোট আয়তন V = 5.0 L। P<sub>N2</sub> = (4.5 × 2.0)/5.0 = 1.8 atm, P<sub>O2</sub> = (2.0 × 3.0)/5.0 = 1.2 atm ⇒ P<sub>মোট</sub> = 1.8 + 1.2 = 3.0 atm।"
       },
       {
         id: 13,
-        topic: "গাণিতিক · ভেজাল নির্ণয়",
-        q: "<span class='chem'>10 g</span> অবিশুদ্ধ লোহা লঘু <span class='chem'>H₂SO₄</span>-এ দ্রবীভূত করে প্রাপ্ত দ্রবণকে জারিত করতে <span class='chem'>30 mL, 0.5 M K₂Cr₂O₇</span> প্রয়োজন। লোহাতে ভেজালের হার কত?",
-        options: ["50.27%", "57%", "49.73%", "43%"],
-        ans: 2,
-        exp: "W₂ = (V₁S₁e₁M₂)/e₂ = (0.03 × 0.5 × 6 × 55.85)/1 = 5.0265 g। ভেজাল = [(10 - 5.0265)/10] × 100% = 49.73%।"
+        paper: "২য় পত্র · পরিবেশ রসায়ন",
+        diff: "Medium",
+        repeat: "৪ সেশন",
+        q: "নিচের কোন সেটটির <strong>সবগুলো প্রজাতিই লুইস অ্যাসিড</strong>?",
+        options: [
+          "<span class='chem'>AlCl<sub>3</sub>, NH<sub>3</sub>, BF<sub>3</sub></span>",
+          "<span class='chem'>Fe<sup>3+</sup>, BF<sub>3</sub>, Ag<sup>+</sup></span>",
+          "<span class='chem'>H<sub>2</sub>O, Fe<sup>3+</sup>, AlCl<sub>3</sub></span>",
+          "<span class='chem'>Cl<sup>−</sup>, BF<sub>3</sub>, Zn<sup>2+</sup></span>"
+        ],
+        ans: 1,
+        exp: "অসম্পূর্ণ অষ্টক (BF<sub>3</sub>) ও ফাঁকা অরবিটালযুক্ত ধনাত্মক আয়ন (Fe<sup>3+</sup>, Ag<sup>+</sup>) ইলেকট্রন জোড় গ্রহণ করে লুইস অ্যাসিড হিসেবে কাজ করে; NH<sub>3</sub>, H<sub>2</sub>O, Cl<sup>−</sup> লুইস ক্ষারক।"
       },
       {
         id: 14,
-        topic: "গাণিতিক · n₁e₁ = n₂e₂",
-        q: "<span class='chem'>20 mL, 0.1 M KMnO₄</span> দ্রবণকে সম্পূর্ণ বিজারিত করতে <span class='chem'>0.2 M H₂C₂O₄</span> দ্রবণের কত আয়তন প্রয়োজন?",
-        options: ["10 mL", "20 mL", "25 mL", "50 mL"],
+        paper: "২য় পত্র · জৈব রসায়ন",
+        diff: "Medium",
+        repeat: "৬ সেশন",
+        q: "নিচের কোন অ্যালকিনের ওজোনোলাইসিসে (<span class='chem'>O<sub>3</sub>, Zn/H<sub>2</sub>O</span>) সমমোল <strong>ইথান্যাল (<span class='chem'>CH<sub>3</sub>CHO</span>)</strong> ও <strong>প্রোপানোন (<span class='chem'>CH<sub>3</sub>COCH<sub>3</sub></span>)</strong> উৎপন্ন হয়?",
+        options: [
+          "পেন্ট-২-ইন",
+          "২-মিথাইলবিউট-১-ইন",
+          "২-মিথাইলবিউট-২-ইন",
+          "২,৩-ডাইমিথাইলবিউট-২-ইন"
+        ],
         ans: 2,
-        exp: "V₁S₁e₁ = V₂S₂e₂ ⇒ 20 × 0.1 × 5 = V₂ × 0.2 × 2 ⇒ 10 = 0.4 × V₂ ⇒ V₂ = 25 mL।"
+        exp: "২-মিথাইলবিউট-২-ইন (CH<sub>3</sub>CH=C(CH<sub>3</sub>)<sub>2</sub>)-এর দ্বিবন্ধন ভেঙে দুই পাশে অক্সিজেন যুক্ত হলে সমমোল CH<sub>3</sub>CHO ও CH<sub>3</sub>COCH<sub>3</sub> পাওয়া যায়।"
       },
       {
         id: 15,
-        topic: "আদর্শ গ্যাস",
-        q: "আদর্শ গ্যাসের ক্ষেত্রে স্থির তাপমাত্রায় <span class='chem'>(dE / dV)ₜ</span>-এর মান কত?",
-        options: ["0", "1", "2", "3"],
+        paper: "২য় পত্র · জৈব রসায়ন",
+        diff: "Hard",
+        repeat: "৬ সেশন",
+        q: "অর্থো-প্যারা নির্দেশক মূলক থাকা সত্ত্বেও গাঢ় <span class='chem'>HNO<sub>3</sub></span> ও গাঢ় <span class='chem'>H<sub>2</sub>SO<sub>4</sub></span> মিশ্রণে অ্যানিলিনের সরাসরি নাইট্রেশনে প্রায় <span class='chem'>47%</span> মেটা-নাইট্রোঅ্যানিলিন উৎপন্ন হওয়ার মূল কারণ কোনটি?",
+        options: [
+          "অর্থো অবস্থানে তীব্র স্টেরিক বাধা তৈরি হয়",
+          "তীব্র অম্লীয় মাধ্যমে <span class='chem'>−NH<sub>2</sub></span> প্রোটোনিত হয়ে শক্তিশালী মেটা-নির্দেশক <span class='chem'>−NH<sub>3</sub><sup>+</sup></span> আয়নে পরিণত হয়",
+          "<span class='chem'>NO<sub>2</sub><sup>+</sup></span> ইলেকট্রোফাইল সরাসরি মেটা কার্বনে আক্রমণ করে",
+          "বিক্রিয়াটি মুক্তমূলক কৌশলে ঘটে"
+        ],
+        ans: 1,
+        exp: "তীব্র অম্লীয় মাধ্যমে অ্যানিলিনের −NH<sub>2</sub> মূলক প্রোটন গ্রহণ করে অ্যানিলিনিয়াম আয়ন (−NH<sub>3</sub><sup>+</sup>) তৈরি করে, যা বলয়কে নিষ্ক্রিয় করে মেটা অবস্থানে নাইট্রেশন ঘটায়।"
+      },
+      {
+        id: 16,
+        paper: "২য় পত্র · জৈব রসায়ন",
+        diff: "Hard",
+        repeat: "৪ সেশন",
+        q: "টারটারিক অ্যাসিডের (<span class='chem'>HOOC–CH(OH)–CH(OH)–COOH</span>) <strong>মোট স্টেরিও সমানু</strong> এবং <strong>আলোক সক্রিয় সমানুর</strong> সংখ্যা যথাক্রমে কতটি?",
+        options: [
+          "৪টি ও ৪টি",
+          "৪টি ও ২টি",
+          "৩টি ও ২টি",
+          "২টি ও ২টি"
+        ],
+        ans: 2,
+        exp: "প্রতিসম অণু হওয়ায় দুটি কাইরাল কার্বন থাকা সত্ত্বেও d-সমানু, l-সমানু (আলোক সক্রিয় ২টি) এবং ১টি আলোক নিষ্ক্রিয় মেসো সমানুসহ মোট স্টেরিও সমানু ৩টি।"
+      },
+      {
+        id: 17,
+        paper: "২য় পত্র · পরিমাণগত রসায়ন",
+        diff: "Medium",
+        repeat: "৪ সেশন",
+        q: "কোনো জলীয় নমুনায় <span class='chem'>Na<sub>2</sub>CO<sub>3</sub></span>-এর ঘনমাত্রা <span class='chem'>530 ppm</span> হলে, দ্রবণটির <strong>মোলারিটি</strong> কত? (<span class='chem'>M = 106</span>)",
+        options: [
+          "<span class='chem'>5.0 × 10<sup>−3</sup> M</span>",
+          "<span class='chem'>5.0 × 10<sup>−2</sup> M</span>",
+          "<span class='chem'>5.3 × 10<sup>−3</sup> M</span>",
+          "<span class='chem'>1.0 × 10<sup>−2</sup> M</span>"
+        ],
         ans: 0,
-        exp: "আদর্শ গ্যাসের অভ্যন্তরীণ শক্তি আয়তনের ওপর নির্ভরশীল নয়; তাই স্থির তাপমাত্রায় (dE/dV)ₜ = 0।"
+        exp: "530 ppm = 530 mg/L = 0.530 g/L। মোলারিটি = 0.530 / 106 = 0.005 = 5.0 × 10<sup>−3</sup> M।"
+      },
+      {
+        id: 18,
+        paper: "২য় পত্র · পরিমাণগত রসায়ন",
+        diff: "Hard",
+        repeat: "৪ সেশন",
+        q: "অম্লীয় মাধ্যমে <span class='chem'>2.0 g</span> অবিশুদ্ধ <span class='chem'>FeSO<sub>4</sub></span> (<span class='chem'>M = 152</span>) সম্পূর্ণ জারিত করতে <span class='chem'>0.02 M KMnO<sub>4</sub></span>-এর <span class='chem'>100 mL</span> প্রয়োজন হয়। নমুনাটিতে <strong>বিশুদ্ধ <span class='chem'>FeSO<sub>4</sub></span>-এর শতকরা পরিমাণ</strong> কত?",
+        options: [
+          "<span class='chem'>15.2%</span>",
+          "<span class='chem'>38.0%</span>",
+          "<span class='chem'>60.8%</span>",
+          "<span class='chem'>76.0%</span>"
+        ],
+        ans: 3,
+        exp: "n(KMnO<sub>4</sub>) = 0.100 × 0.02 = 0.002 mol ⇒ n(FeSO<sub>4</sub>) = 5 × 0.002 = 0.01 mol = 1.52 g। বিশুদ্ধতা = (1.52 / 2.0) × 100% = 76.0%।"
+      },
+      {
+        id: 19,
+        paper: "২য় পত্র · তড়িৎ রসায়ন",
+        diff: "Medium",
+        repeat: "৪ সেশন",
+        q: "<span class='chem'>E°<sub>Al<sup>3+</sup>/Al</sub> = −1.66 V</span> এবং <span class='chem'>E°<sub>Cu<sup>2+</sup>/Cu</sub> = +0.34 V</span> হলে, <span class='chem'>2Al + 3Cu<sup>2+</sup> → 2Al<sup>3+</sup> + 3Cu</span> কোষের প্রমাণ কোষ বিভব (<span class='chem'>E°<sub>cell</sub></span>) কত?",
+        options: [
+          "<span class='chem'>+2.00 V</span>",
+          "<span class='chem'>+1.32 V</span>",
+          "<span class='chem'>+4.34 V</span>",
+          "<span class='chem'>−2.00 V</span>"
+        ],
+        ans: 0,
+        exp: "E°<sub>cell</sub> = E°<sub>ক্যাথোড</sub> − E°<sub>অ্যানোড</sub> = +0.34 − (−1.66) = +2.00 V (কোষ বিভব গহন ধর্ম হওয়ায় সমীকরণের সহগ দিয়ে গুণ হয় না)।"
+      },
+      {
+        id: 20,
+        paper: "২য় পত্র · তড়িৎ রসায়ন",
+        diff: "Hard",
+        repeat: "৪ সেশন",
+        q: "লঘু <span class='chem'>H<sub>2</sub>SO<sub>4</sub></span> দ্রবণে <span class='chem'>2.0 A</span> তড়িৎ <span class='chem'>965 s</span> চালনা করলে STP-তে ক্যাথোডে কত <span class='chem'>mL H<sub>2</sub></span> উৎপন্ন হবে? (<span class='chem'>1 F = 96500 C</span>)",
+        options: [
+          "<span class='chem'>112 mL</span>",
+          "<span class='chem'>224 mL</span>",
+          "<span class='chem'>448 mL</span>",
+          "<span class='chem'>672 mL</span>"
+        ],
+        ans: 1,
+        exp: "Q = 2.0 × 965 = 1930 C = 0.02 F। 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub> অনুযায়ী n(H<sub>2</sub>) = 0.01 mol ⇒ V<sub>STP</sub> = 0.01 × 22400 = 224 mL।"
       }
     ];
 
@@ -843,7 +1009,7 @@
 
     let activeQuestions = ALL_QUESTIONS.slice();
     let currentIndex = 0;
-    let answers = {}; // keyed by question id -> option index
+    let answers = {};
     let mode = "practice"; // "practice" | "exam"
     let reviewFilter = "all";
     let elapsedSec = 0;
@@ -857,7 +1023,9 @@
     const progressFill = document.getElementById("progressFill");
     const quizView = document.getElementById("quizView");
     const resultView = document.getElementById("resultView");
-    const qTopic = document.getElementById("qTopic");
+    const qPaper = document.getElementById("qPaper");
+    const qDiff = document.getElementById("qDiff");
+    const qRepeat = document.getElementById("qRepeat");
     const qText = document.getElementById("qText");
     const optionsWrap = document.getElementById("optionsWrap");
     const explanationBox = document.getElementById("explanationBox");
@@ -907,7 +1075,7 @@
     function buildRefTable() {
       refTableBody.innerHTML = REF_DATA.map(
         (row) =>
-          "<tr><td class='chem'>" + row[0] + "</td><td class='num'>" + row[1] + "</td><td class='num'>" + row[2] + "</td></tr>"
+          "<tr><td><strong>" + row[0] + "</strong></td><td class='chem'>" + row[1] + "</td></tr>"
       ).join("");
     }
 
@@ -921,7 +1089,10 @@
       const answeredCount = activeQuestions.filter((item) => answers[item.id] !== undefined).length;
       progressFill.style.width = ((answeredCount / total) * 100).toFixed(1) + "%";
 
-      qTopic.textContent = q.topic;
+      qPaper.textContent = q.paper;
+      qDiff.textContent = q.diff;
+      qDiff.classList.toggle("is-hard", q.diff === "Hard");
+      qRepeat.textContent = "রিপিট: " + q.repeat;
       modeNote.textContent = mode === "practice" ? "তাৎক্ষণিক উত্তর" : "পরীক্ষা মোড (-0.25)";
       qText.innerHTML = (currentIndex + 1) + ". " + q.q;
 
